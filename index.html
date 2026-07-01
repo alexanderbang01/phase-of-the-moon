@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Phase of the Moon</title>
+    <meta
+      name="description"
+      content="The current phase of the Moon, computed for your coordinates and set in type."
+    />
+    <meta name="theme-color" content="#efe9dd" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23efe9dd'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23262019'/%3E%3Ccircle cx='21' cy='14.5' r='9.5' fill='%23efe9dd'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <header class="masthead">
+      <h1>The Phase of the Moon</h1>
+      <p class="dateline">
+        <span id="dateline-when">—</span>
+        <button id="dateline-where" type="button" title="Set the observer's position">
+          position wanted
+        </button>
+      </p>
+    </header>
+
+    <main>
+      <figure class="plate is-provisional" id="plate">
+        <pre id="moon" class="moon-art" role="img" aria-label="The Moon"></pre>
+        <figcaption>
+          <span class="plate-no">Plate I.</span><span id="caption-text">—</span>
+        </figcaption>
+      </figure>
+
+      <section class="ephemeris" aria-label="Ephemeris">
+        <p id="sr-desc" class="sr-only"></p>
+        <dl class="alm">
+          <div><dt>Illuminated fraction</dt><dd id="d-fraction">—</dd></div>
+          <div><dt>Age of the Moon</dt><dd id="d-age">—</dd></div>
+          <div><dt>Distance</dt><dd id="d-distance">—</dd></div>
+          <div><dt>Semi-diameter</dt><dd id="d-semidiam">—</dd></div>
+          <div><dt>Moonrise</dt><dd id="d-rise">—</dd></div>
+          <div><dt>Moonset</dt><dd id="d-set">—</dd></div>
+          <div><dt>Altitude</dt><dd id="d-altitude">—</dd></div>
+        </dl>
+        <p id="notice" role="status">
+          Awaiting a position — the browser will ask. Reckoned meanwhile for the
+          meridian of Greenwich.
+        </p>
+        <noscript>
+          <p id="noscript-note">
+            This almanac is reckoned in the browser; it wants scripts to compute.
+          </p>
+        </noscript>
+        <form id="fix" hidden>
+          <div class="fix-row">
+            <label for="coords">Lat., long.</label>
+            <input
+              id="coords"
+              name="coords"
+              type="text"
+              inputmode="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="51.48, −0.00"
+            />
+            <button type="submit" class="fix-btn">Fix</button>
+          </div>
+          <p class="alt-geo">— or <button type="button" id="use-geo">by the device</button>.</p>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p class="colophon">
+        Reckoned in the browser from the clock and the given coordinates; renewed by
+        the minute. Set in Spectral &amp; IBM Plex Mono.
+      </p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
